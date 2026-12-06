@@ -1,0 +1,7 @@
+[package]
+name = "sml-cli"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+sml-recurrence = { path = "../sml-recurrence" }

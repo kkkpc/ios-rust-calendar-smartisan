@@ -1,0 +1,11 @@
+[package]
+name = "sml-differential"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[dependencies]
+sml-recurrence = { path = "../sml-recurrence" }
+sml-lunar = { path = "../sml-lunar" }
+sml-weather = { path = "../sml-weather" }
+sml-ics = { path = "../sml-ics" }

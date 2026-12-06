@@ -1,27 +1,41 @@
 # ios-rust-calendar-smartisan
 
-锤子科技 Smartisan OS 日历 App 的**核心逻辑 Rust 重实现** + **iOS（Objective-C）绑定桥**，
-以静态库形式嵌入 iOS App / 验证 Harness。
+锤子科技 Smartisan OS 日历 App 的核心逻辑 **全栈 Rust 重实现**：平台无关的核心领域 crate +
+**双端桥**（iOS = Objective-C 静态库 `sml-objc`，Android = JNI 共享库 `sml-jni`），核心逻辑只写
+一次、两端共用同一份代码。
 
-本项目是从更大范围的「锤子日历移植」工作里**抽出 iOS 相关部分**独立成仓，便于单独 clone、
-编译、真机验证。
+**详细文档**：
+- [docs/PORTING.md](docs/PORTING.md) — 移植方法与架构（oracle 来源、分层设计、双端桥、验证流程）
+- [docs/GOTCHAS.md](docs/GOTCHAS.md) — 坑点大全（iOS 签名 xattr、TrollStore 交付、时区/闰月/RRULE、JNI 命名、NDK 工具链…每条现象/根因/解法）
+
+本仓从更大的「锤子日历移植」工作抽出，可独立 clone、编译、真机验证。
 
 ## 内容
 
-- `crates/` — Rust 核心逻辑（9 个 crate，`sml-objc` 为 iOS 桥入口）：
-  - `sml-objc`：Objective-C 桥（`crate-type = ["staticlib","rlib"]`），暴露 11 个 `sml_objc_*` 导出
-  - `sml-capi`：C ABI 层（被 sml-objc 调用）
-  - `sml-lunar`：农历公历互转（含闰月）
-  - `sml-recurrence`：RRULE 重复规则解析与展开
-  - `sml-holiday`：节假日（数据 `include_str!` 内置 `data/holidays.csv`，无外部文件依赖）
-  - `sml-ics` / `sml-weather` / `sml-time` / `sml-smartrec`：ICS、天气/风速/风向映射、时区、智能推荐
-- `sml-ios/` — iOS 桥目录：
-  - `include/`：C 头文件
-  - `SmlKit/`：Xcode module map
-  - `lib/`：`scripts/build-ios.sh` 产出的 arm64 静态库（构建后生成，不入库）
-  - `VerifyApp/`：单文件 ObjC 真机验证 App（跑 11 个 `sml_objc_*` 导出，输出 PASS/FAIL）
-  - `OnDeviceTest/`：Xcode on-device 测试 harness
-- `scripts/build-ios.sh` — 从 Rust 源码构建 arm64 iOS 静态库 `libsml_objc.a`（可选 `--xcframework`）
+**Rust 核心（14 crate，0 外部 crates.io 依赖）**
+
+领域层（平台无关）：
+- `sml-lunar`：公历↔农历互转（含闰月）
+- `sml-recurrence`：RRULE 解析与展开（→ 毫秒偏移序列）
+- `sml-holiday`：节假日（`include_str!` 内置 `data/holidays.csv`，无运行时文件依赖）
+- `sml-weather`：天气代码 / 风速 / 风向 → 文案·图标映射（含 iOS 专用文案）
+- `sml-ics` / `sml-time` / `sml-smartrec` / `sml-data` / `sml-store`
+
+C ABI 与双端桥：
+- `sml-capi`：稳定 C 符号封装（`sml_version/features/holiday_lookup/weather_icon/rrule_*`），含时区感知 `sml_rrule_expand_in_timezone`
+- `sml-objc`：**iOS 桥**（`staticlib`），11 个 `sml_objc_*`
+- `sml-jni`：**Android 桥**（`cdylib`），`Java_com_smartisan_calendar_smlib_SmlibNative_*`（含 `rruleExpandInTimeZone`）
+
+工具：
+- `sml-cli` / `sml-differential`：差分验证 harness
+
+**平台集成**
+- `sml-ios/` — include/ SmlKit/ VerifyApp/（真机验证 App）OnDeviceTest/
+- `sml-android/` — java/（SmlibNative / SmlWeather / SmlRule / SmlLunar）
+
+**构建脚本**
+- `scripts/build-ios.sh`（→ arm64 `libsml_objc.a`，可选 `--xcframework`）
+- `scripts/build-android.sh`（→ arm64-v8a `libsml_jni.so`，需 NDK）
 
 ## 构建与验证
 

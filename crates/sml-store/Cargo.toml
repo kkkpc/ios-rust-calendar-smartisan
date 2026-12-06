@@ -1,0 +1,4 @@
+[package]
+name = "sml-store"
+version.workspace = true
+edition.workspace = true

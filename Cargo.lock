@@ -15,6 +15,27 @@ dependencies = [
 ]
 
 [[package]]
+name = "sml-cli"
+version = "0.1.0"
+dependencies = [
+ "sml-recurrence",
+]
+
+[[package]]
+name = "sml-data"
+version = "0.1.0"
+
+[[package]]
+name = "sml-differential"
+version = "0.1.0"
+dependencies = [
+ "sml-ics",
+ "sml-lunar",
+ "sml-recurrence",
+ "sml-weather",
+]
+
+[[package]]
 name = "sml-holiday"
 version = "0.1.0"
 dependencies = [
@@ -24,6 +45,13 @@ dependencies = [
 [[package]]
 name = "sml-ics"
 version = "0.1.0"
+
+[[package]]
+name = "sml-jni"
+version = "0.1.0"
+dependencies = [
+ "sml-capi",
+]
 
 [[package]]
 name = "sml-lunar"
@@ -42,6 +70,10 @@ version = "0.1.0"
 
 [[package]]
 name = "sml-smartrec"
+version = "0.1.0"
+
+[[package]]
+name = "sml-store"
 version = "0.1.0"
 
 [[package]]

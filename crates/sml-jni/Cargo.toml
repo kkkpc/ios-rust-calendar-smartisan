@@ -1,0 +1,16 @@
+[package]
+name = "sml-jni"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[features]
+host-jni = ["dep:sml-capi"]
+
+[target.'cfg(not(target_os = "android"))'.dependencies]
+sml-capi = { path = "../sml-capi", optional = true }
+
+[target.'cfg(target_os = "android")'.dependencies]
+sml-capi = { path = "../sml-capi" }

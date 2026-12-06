@@ -9,6 +9,11 @@ members = [
     "crates/sml-smartrec",
     "crates/sml-weather",
     "crates/sml-time",
+    "crates/sml-data",
+    "crates/sml-store",
+    "crates/sml-differential",
+    "crates/sml-cli",
+    "crates/sml-jni",
 ]
 resolver = "2"
 
