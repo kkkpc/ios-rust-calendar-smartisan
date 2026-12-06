@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<holidays working_day_name="调休">
+    <year value="2014">
+        <group name="元旦">
+            <days start="1/1" />
+        </group>
+        <group name="春节">
+            <days end="2/6" start="1/31" />
+            <days start="1/26" type="working" />
+            <days start="2/8" type="working" />
+        </group>
+        <group name="清明节">
+            <days end="4/7" start="4/5" />
+        </group>
+        <group name="劳动节">
+            <days end="5/3" start="5/1" />
+            <days start="5/4" type="working" />
+        </group>
+        <group name="端午节">
+            <days end="6/2" start="5/31" />
+        </group>
+        <group name="中秋节">
+            <days end="9/8" start="9/6" />
+        </group>
+        <group name="国庆节">
+            <days end="10/7" start="10/1" />
+            <days start="9/28" type="working" />
+            <days start="10/11" type="working" />
+        </group>
+    </year>
+    <year value="2015">
+        <group name="元旦">
+            <days end="1/3" start="1/1" />
+            <days start="2015/1/4" type="working" />
+        </group>
+        <group name="春节">
+            <days end="2/24" start="2/18" />
+            <days start="2/15" type="working" />
+            <days start="2/28" type="working" />
+        </group>
+        <group name="清明节">
+            <days end="4/6" start="4/4" />
+        </group>
+        <group name="劳动节">
+            <days end="5/3" start="5/1" />
+        </group>
+        <group name="端午节">
+            <days end="6/22" start="6/20" />
+        </group>
+        <group name="反法西斯战争胜利70周年">
+            <days end="9/5" start="9/3" />
+            <days start="9/6" type="working" />
+        </group>
+        <group name="中秋节">
+            <days end="9/27" start="9/26" />
+        </group>
+        <group name="国庆节">
+            <days end="10/7" start="10/1" />
+            <days start="10/10" type="working" />
+        </group>
+    </year>
+    <year value="2016">
+        <group name="元旦">
+            <days end="1/3" start="1/1" />
+        </group>
+        <group name="春节">
+            <days end="2/13" start="2/7" />
+            <days start="2/6" type="working" />
+            <days start="2/14" type="working" />
+        </group>
+        <group name="清明节">
+            <days end="4/4" start="4/2" />
+        </group>
+        <group name="劳动节">
+            <days end="5/2" start="4/30" />
+        </group>
+        <group name="端午节">
+            <days end="6/11" start="6/9" />
+            <days start="6/12" type="working" />
+        </group>
+        <group name="中秋节">
+            <days end="9/17" start="9/15" />
+            <days start="9/18" type="working" />
+        </group>
+        <group name="国庆节">
+            <days end="10/7" start="10/1" />
+            <days start="10/8" type="working" />
+            <days start="10/9" type="working" />
+        </group>
+    </year>
+    <year value="2017">
+        <group name="元旦">
+            <days end="1/2" start="1/1" />
+            <days end="12/31" start="12/30" />
+        </group>
+        <group name="春节">
+            <days end="2/2" start="1/27" />
+            <days start="1/22" type="working" />
+            <days start="2/4" type="working" />
+        </group>
+        <group name="清明节">
+            <days end="4/4" start="4/2" />
+            <days start="4/1" type="working" />
+        </group>
+        <group name="劳动节">
+            <days end="5/1" start="5/1" />
+        </group>
+        <group name="端午节">
+            <days end="5/30" start="5/28" />
+            <days start="5/27" type="working" />
+        </group>
+        <group name="国庆节">
+            <days end="10/8" start="10/1" />
+            <days start="9/30" type="working" />
+        </group>
+    </year>
+    <year value="2018">
+        <group name="元旦">
+            <days start="1/1" />
+        </group>
+        <group name="春节">
+            <days end="2/21" start="2/15" />
+            <days start="2/11" type="working" />
+            <days start="2/24" type="working" />
+        </group>
+        <group name="清明节">
+            <days end="4/7" start="4/5" />
+            <days start="4/8" type="working" />
+        </group>
+        <group name="劳动节">
+            <days end="5/1" start="4/29" />
+            <days start="4/28" type="working" />
+        </group>
+        <group name="端午节">
+            <days end="6/18" start="6/16" />
+        </group>
+        <group name="中秋节">
+            <days end="9/24" start="9/22" />
+        </group>
+        <group name="国庆节">
+            <days end="10/7" start="10/1" />
+            <days start="9/29" type="working" />
+            <days start="9/30" type="working" />
+        </group>
+    </year>
+    <year value="2019">
+        <group name="元旦">
+            <days start="1/1" />
+        </group>
+        <group name="春节">
+            <days end="2/10" start="2/4" />
+            <days start="2/2" type="working" />
+            <days start="2/3" type="working" />
+        </group>
+        <group name="清明节">
+            <days end="4/7" start="4/5" />
+        </group>
+        <group name="劳动节">
+            <days end="5/4" start="5/1" />
+            <days start="5/5" type="working" />
+            <days start="4/28" type="working" />
+        </group>
+        <group name="端午节">
+            <days end="6/9" start="6/7" />
+        </group>
+        <group name="中秋节">
+            <days end="9/15" start="9/13" />
+        </group>
+        <group name="国庆节">
+            <days end="10/7" start="10/1" />
+            <days start="9/29" type="working" />
+            <days start="10/12" type="working" />
+        </group>
+    </year>
+    <year value="2020">
+        <group name="元旦">
+            <days start="1/1" />
+        </group>
+        <group name="春节">
+            <days end="2/2" start="1/24" />
+            <days start="1/19" type="working" />
+        </group>
+        <group name="清明节">
+            <days end="4/6" start="4/4" />
+        </group>
+        <group name="劳动节">
+            <days end="5/5" start="5/1" />
+            <days start="4/26" type="working" />
+            <days start="5/9" type="working" />
+        </group>
+        <group name="端午节">
+            <days end="6/27" start="6/25" />
+            <days start="6/28" type="working" />
+        </group>
+        <group name="国庆节">
+            <days end="10/8" start="10/1" />
+            <days start="9/27" type="working" />
+            <days start="10/10" type="working" />
+        </group>
+    </year>
+</holidays>

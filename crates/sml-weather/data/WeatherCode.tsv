@@ -1,0 +1,34 @@
+00	Sunny
+01	Cloudy
+02	Overcast
+03	Shower
+04	Thundershower
+05	Thundershower with hail
+06	Sleet
+07	Light rain
+08	Moderate rain
+09	Heavy rain
+10	Storm
+11	Heavy storm
+12	Severe storm
+13	Snow flurry
+14	Light snow
+15	Moderate snow
+16	Heavy snow
+17	Snowstorm
+18	Foggy
+19	Ice rain
+20	Duststorm
+21	Light to moderate rain
+22	Moderate to heavy rain
+23	Heavy rain to storm
+24	Storm to heavy storm
+25	Heavy to severe storm
+26	Light to moderate snow
+27	Moderate to heavy snow
+28	Heavy snow to snowstorm
+29	Dust
+30	Sand
+31	Sandstorm
+53	Haze
+99	Unknown

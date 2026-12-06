@@ -1,0 +1,38 @@
+name: OnDeviceTest
+options:
+  deploymentTarget:
+    iOS: '15.0'
+targets:
+  OnDeviceTest:
+    type: application
+    platform: iOS
+    sources: [App.swift]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.smartisan.sml.ondevicetest
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Automatic
+  OnDeviceTestTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - Tests.swift
+      - ../SmlKit/SmlKit.swift
+    dependencies:
+      - target: OnDeviceTest
+      - framework: ../lib/SmlKit.xcframework
+      - sdk: libc++.tbd
+      - sdk: Security.framework
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.smartisan.sml.ondevicetest.tests
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Automatic
+schemes:
+  OnDeviceTest:
+    build:
+      targets:
+        OnDeviceTest: all
+        OnDeviceTestTests: [test]
+    test:
+      targets: [OnDeviceTestTests]

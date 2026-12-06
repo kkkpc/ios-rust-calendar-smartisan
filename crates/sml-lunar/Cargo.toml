@@ -1,0 +1,4 @@
+[package]
+name = "sml-lunar"
+version.workspace = true
+edition.workspace = true

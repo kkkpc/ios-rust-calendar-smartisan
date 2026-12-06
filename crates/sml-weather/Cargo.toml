@@ -1,0 +1,4 @@
+[package]
+name = "sml-weather"
+version.workspace = true
+edition.workspace = true

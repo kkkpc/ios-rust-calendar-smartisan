@@ -1,0 +1,17 @@
+[workspace]
+members = [
+    "crates/sml-objc",
+    "crates/sml-capi",
+    "crates/sml-lunar",
+    "crates/sml-ics",
+    "crates/sml-holiday",
+    "crates/sml-recurrence",
+    "crates/sml-smartrec",
+    "crates/sml-weather",
+    "crates/sml-time",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"

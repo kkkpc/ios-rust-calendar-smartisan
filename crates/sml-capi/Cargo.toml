@@ -1,0 +1,19 @@
+[package]
+name = "sml-capi"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+crate-type = ["cdylib", "staticlib", "rlib"]
+
+[features]
+default = []
+smartrec = ["dep:sml-smartrec", "sml-smartrec/smartrec"]
+
+[dependencies]
+sml-lunar = { path = "../sml-lunar" }
+sml-ics = { path = "../sml-ics" }
+sml-holiday = { path = "../sml-holiday" }
+sml-recurrence = { path = "../sml-recurrence" }
+sml-smartrec = { path = "../sml-smartrec", optional = true }
+sml-weather = { path = "../sml-weather" }

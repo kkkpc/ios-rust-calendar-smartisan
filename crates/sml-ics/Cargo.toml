@@ -1,0 +1,4 @@
+[package]
+name = "sml-ics"
+version.workspace = true
+edition.workspace = true

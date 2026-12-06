@@ -1,0 +1,4 @@
+[package]
+name = "sml-recurrence"
+version.workspace = true
+edition.workspace = true

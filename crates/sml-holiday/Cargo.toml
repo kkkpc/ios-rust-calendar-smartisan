@@ -1,0 +1,7 @@
+[package]
+name = "sml-holiday"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+sml-time = { path = "../sml-time" }

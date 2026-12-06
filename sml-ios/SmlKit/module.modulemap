@@ -1,0 +1,4 @@
+module SmlKit {
+    header "../include/sml_kit.h"
+    export *
+}
