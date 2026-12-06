@@ -30,7 +30,7 @@ C ABI 与双端桥：
 - `sml-cli` / `sml-differential`：差分验证 harness
 
 **平台集成**
-- `sml-ios/` — include/ SmlKit/ VerifyApp/（真机验证 App）OnDeviceTest/
+- `sml-ios/` — include/ SmlKit/ VerifyApp/（桥验证 App）OnDeviceTest/、CalendarApp/（独立 SwiftUI 日历 MVP）
 - `sml-android/` — java/（SmlibNative / SmlWeather / SmlRule / SmlLunar）
 
 **构建脚本**
@@ -49,7 +49,23 @@ bash scripts/build-ios.sh            # 加 --xcframework 可额外生成 SmlKit.
 cd sml-ios/VerifyApp && bash build.sh
 ```
 
-`VerifyApp/build.sh` 内的 codesign Team（`DV57RD2796`）为占位，请改成你自己的签名身份。
+`VerifyApp/build.sh` 的签名身份为占位；使用该验证 App 时请自行配置签名，不要提交凭据。
+
+### CalendarApp：独立 iOS 日历 MVP
+
+`CalendarApp` 使用 bundle ID `org.smartisan.calendar.rust`，目标 iOS 15+。SwiftUI 负责界面与公历日期导航，通过 SmlKit/ObjC 桥调用 Rust 农历转换；系统日程由 EventKit 提供，不代表其他 Rust 领域能力都已接入界面。
+
+需要 macOS、Xcode 和 iOS SDK、XcodeGen、Rust 及 `aarch64-apple-ios` target。在仓库根目录执行：
+
+```bash
+rustup target add aarch64-apple-ios
+sml-ios/CalendarApp/build.sh
+```
+
+脚本生成 XCFramework，在实际 `CalendarApp` 目录生成工程，使用 iPhoneOS SDK 的 `-target CalendarApp` 构建，最后验证并打印 `build/releases/<SHA256>/` 下的 IPA/TIPA 路径。两个文件内容相同，应用为 ad-hoc 签名；TIPA 用于兼容设备上的 TrollStore 导入，**不是 App Store 发布包**。将 TIPA 传至手机后在 TrollStore 安装，再由用户启动并检查；打包成功并不证明安装、启动、视觉或权限功能在真机通过。不要修改或重签原版 IPA。
+
+应用会请求系统日历权限，授权后只读展示所选日期的事件；拒绝或系统限制时不能读取，空日显示空状态，“新建”不写入事件。iOS 15–16 使用 `requestAccess(to: .event)`，iOS 17+ 使用 `requestFullAccessToEvents`；工程包含 `NSCalendarsUsageDescription` 和 `NSCalendarsFullAccessUsageDescription`。系统所称“完整访问”不等于本应用会写入；本 MVP 不创建、修改或删除事件。日期统一圆点表示有事件，不宣称复刻原版标记语义。当前没有后台隐私遮罩，切换应用时系统任务切换器可能展示屏幕内容。权限弹窗、数据内容和视觉效果须分别在目标设备验证，不要把构建或模型测试当作真机通过。
+
 
 ### 真机验证结果
 
@@ -74,10 +90,7 @@ cd sml-ios/VerifyApp && bash build.sh
 
 ### 越狱机交付通道
 
-`ideviceinstaller` 直装被 profile 校验挡；装机走 **TrollStore**（.tipa）。传 `.tipa` 到手机最稳的是
-**AirDrop**（局域网 HTTP 常因路由器 AP 隔离对手机不通）。TrollStore 装的 App 不在
-`ideviceinstaller list`，其 Documents 的 AFC House Arrest 返回 `InstallationLookupFailed`
-（Info.plist 未设 `UIFileSharingEnabled`），结果文件需 App 内 NSLog 或手读回传。
+曾遇到 `ideviceinstaller` 直装被 profile 校验挡；可在支持的设备上通过 **TrollStore** 导入 `.tipa`。AirDrop 是一种传输方式；局域网 HTTP 不通时应排查网络隔离。TrollStore 安装的 App 可能不出现在 `ideviceinstaller list`，列表结果不能单独证明安装或未安装；以设备实际操作为准。某次 VerifyApp 的 Documents 经 AFC House Arrest 返回 `InstallationLookupFailed`，不能据此推断所有应用的容器行为。
 
 ## 对照口径
 

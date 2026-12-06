@@ -100,7 +100,7 @@ crates/            14 个 Rust crate（见 §2.1）
   sml-capi/        C ABI 薄封装
   sml-objc/        iOS 桥（staticlib）
   sml-jni/         Android 桥（cdylib）
-sml-ios/           iOS 集成：include/ SmlKit/ VerifyApp/ OnDeviceTest/
+sml-ios/           iOS 集成：include/ SmlKit/ VerifyApp/ OnDeviceTest/ CalendarApp/
 sml-android/       Android 集成：java/（SmlibNative 等 4 个包装类）
 scripts/           build-ios.sh（→ libsml_objc.a）、build-android.sh（→ libsml_jni.so）
 docs/              PORTING.md（本文）、GOTCHAS.md（坑点大全）
@@ -113,3 +113,13 @@ docs/              PORTING.md（本文）、GOTCHAS.md（坑点大全）
 - VerifyApp（iOS 真机验证）：`cd sml-ios/VerifyApp && bash build.sh`
 
 前置：iOS 需 `rustup target add aarch64-apple-ios` + Xcode；Android 需 `ANDROID_HOME`/NDK。
+
+## 6. CalendarApp MVP：实际接线与验收边界
+
+CalendarApp 是独立于原版的 SwiftUI iOS 15+ 应用，bundle ID `org.smartisan.calendar.rust`。调用链是 SwiftUI 日期界面 → `CalendarModel` → `SmlLunar` Swift 包装 → `sml_objc_lunar_from_gregorian` → Rust 农历核心；其余 Rust crate 的存在不代表已接入这个页面。EventKit 是独立的系统日程读取路径，不经过 Rust 桥。页面展示所选日期事件和事件日期圆点；不创建、修改或删除事件，“新建”仅说明只读限制。
+
+日历授权在 iOS 15–16 走 `requestAccess(to: .event)`，iOS 17+ 走 `requestFullAccessToEvents`；`project.yml` 配置旧版及新版两个日历用途说明。系统的 full access 权限本身也允许写入，但本应用的实现范围是只读。无授权、系统限制、空事件和权限请求错误应区分处理；日期边界使用本地日历而非固定 86400 秒。用户选择不加后台隐私遮罩，因此系统任务切换器可能显示日程内容。
+
+构建入口 `sml-ios/CalendarApp/build.sh` 需要 Rust iOS target、Xcode/iOS SDK 和 XcodeGen。它在实际 app 目录生成工程并以 `-target CalendarApp -sdk iphoneos${sdk_version}` 构建，生成相同内容的 IPA/TIPA；使用 ad-hoc 签名，不是 App Store 分发签名。TrollStore 安装与冷启动、权限弹窗、真实事件和界面需在目标手机分别验证。程序模型测试、Rust 测试、构建和包校验各有独立范围，不能替代真机验证；不要将个人日程文本写入测试日志或文档。
+
+视觉依据是已观察到的 iOS 原版月视图，日期标记统一用圆点表示真实事件，并非已证实的原版星/点规则；Android oracle 的算法语义与 iOS 页面视觉证据是不同维度，不能相互代替。

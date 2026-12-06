@@ -29,8 +29,25 @@
 
 ### A4. ObjC 链接需 `-lc++`
 - **现象**：链接期 `clang` 报 C++ 运行时符号缺失。
-- **根因**：Rust 静态库经 `build.rs`/`println!("cargo:rustc-link-arg=-lc++")` 或链接命令显式带 `-lc++`。
-- **解法**：`VerifyApp/build.sh` 的 clang 命令保留 `-lc++`（连同 `-framework UIKit/Foundation/Security`）。
+- **根因**：目标静态库依赖 C++ 运行时，最终链接必须包含它。
+- **解法**：`VerifyApp/build.sh` 的 clang 命令保留 `-lc++`；CalendarApp 工程也声明 `libc++.tbd`。
+
+### A5. SDK 可见但 destination 报 iOS 平台未安装
+- **现象**：一次 Xcode 26.3 环境中 `xcodebuild -showsdks` 能看到 iOS 26.2 SDK，但 `-showdestinations` 报平台未安装，scheme 构建在编译前失败。
+- **边界与解法**：底层 destination 发现失败原因未确定，不等于 SDK 文件不存在。该环境中 CalendarApp 使用实际 app 目录生成工程、显式 `-target CalendarApp -sdk iphoneos${sdk_version} -arch arm64` 的构建已成功；不同环境仍需实测，不保证通用解决。
+
+### A6. 在临时目录生成 Xcode 工程找不到 XCFramework
+- **现象**：将工程生成到临时目录后，链接找不到 framework。
+- **根因**：`project.yml` 中 `build/Frameworks/SmlKit.xcframework` 是相对工程目录解析的路径。
+- **解法**：使用 `sml-ios/CalendarApp/build.sh` 在真实 app 目录生成工程并先生成 framework；若改用其他目录，必须显式处理相对路径及依赖，不要将临时工程失败误判成 SDK 故障。
+
+### A7. 新权限代码不等于旧安装包有用途说明
+- **现象**：源码和工程配置已经新增 EventKit 权限，旧包的 Info.plist 却仍没有对应字符串。
+- **解法**：重新构建并检查最终 IPA/TIPA 的 `NSCalendarsUsageDescription` 和 `NSCalendarsFullAccessUsageDescription` 均存在且非空，再在目标设备验证弹窗。iOS 15–16 与 iOS 17+ 的授权 API 不同；包检查不能替代运行时授权验证。
+
+### A8. 安装包性质与验证范围
+- **现象**：把 IPA/TIPA 后缀或 ad-hoc 签名误当成 App Store 签名或已完成设备安装。
+- **解法**：CalendarApp 构建脚本复制得到字节相同的 IPA/TIPA 并分别校验；TIPA 仅作为兼容设备 TrollStore 的交付入口。包校验、安装、启动、权限和视觉验证分开记录，未经实测不要宣称已安装或已复刻原版。不要对原版 IPA 进行修改或重签。
 
 ## B. 越狱机交付（TrollStore 通道）
 
@@ -39,10 +56,10 @@
 - **根因**：当前 iOS 开发 profile 只授权特定 UDID 的设备，换一台手机就装不上。
 - **解法**：越狱机走 **TrollStore** 装 `.tipa`，绕过 `installd` 的 profile 校验。
 
-### B2. TrollStore 装的 App 不在 `ideviceinstaller list`
-- **现象**：装好了、桌面有图标，但 `ideviceinstaller list` 找不到 bundle id。
-- **根因**：TrollStore 绕过 `installd`，不走系统安装登记。
-- **解法**：以**桌面图标 + syslog + App 输出文件**为真，别依赖 `ideviceinstaller`。
+### B2. `ideviceinstaller list` 无法独立证明 TrollStore 安装状态
+- **现象**：曾有 TrollStore 安装的 App 未出现在列表，另一些情况下 bundle 也可能被列出。
+- **边界**：列表缺失不证明未安装，列表存在也不证明安装渠道或当前版本的构建身份。
+- **解法**：通过 TrollStore 与手机实际启动、版本及新截图核对；如需收集日志或截图，避免记录个人日程。
 
 ### B3. Documents 文件拉不回来（AFC `InstallationLookupFailed`）
 - **现象**：`afcclient --documents <bundle-id>` 报 `InstallationLookupFailed` / "not present"。
@@ -77,6 +94,11 @@
 - **说明**：`rain-light → 小雨 / Light rain`、风速级别 `0 → 微风 / <10m/h`、风向 `2 → East`
   都是**映射表**。移植时最容易出错的是边界级别和 iOS 特有文案（`sml-weather` 里区分通用映射与
   `ios_*` 专用映射）。
+
+### C5. 日界线、异步查询与事件隐私
+- **现象**：固定用 86400 秒计算“明天”会在夏令时切换日出错；翻月后所选日期可能不在当前网格；授权状态改变时旧查询可能晚到。
+- **解法**：按 `Calendar` 计算日区间，覆盖跨午夜与 23/25 小时日期；查询需覆盖可见日期及所选日，并让过期查询不能回填。系统 EventKit 查询范围还需留意平台限制；真实数据、授权变化和长范围导航需设备验证。
+- **隐私**：只读不意味着系统授权仅允许读取；应用不写事件，但未实现后台隐私遮罩，系统任务切换器可能显示日程。不要记录或上传个人事件内容。
 
 ## D. Android / JNI
 

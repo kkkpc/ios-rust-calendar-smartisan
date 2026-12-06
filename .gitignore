@@ -7,6 +7,7 @@
 *.o
 *.dylib
 *.tipa
+*.ipa
 *.dSYM/
 **/build/
 **/Build/
@@ -18,3 +19,5 @@ xcuserdata/
 # Logs & temp
 *.log
 .DS_Store
+
+/sml-ios/CalendarApp/CalendarApp.xcodeproj/

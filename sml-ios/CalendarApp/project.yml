@@ -1,0 +1,33 @@
+name: CalendarApp
+options:
+  deploymentTarget:
+    iOS: '15.0'
+targets:
+  CalendarApp:
+    type: application
+    platform: iOS
+    sources:
+      - CalendarApp.swift
+      - CalendarEventReader.swift
+      - CalendarModel.swift
+      - ../SmlKit/SmlKit.swift
+    dependencies:
+      - framework: build/Frameworks/SmlKit.xcframework
+        embed: false
+      - sdk: libc++.tbd
+      - sdk: EventKit.framework
+      - sdk: Security.framework
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.smartisan.calendar.rust
+        PRODUCT_NAME: CalendarApp
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: 日历
+        INFOPLIST_KEY_NSCalendarsUsageDescription: "用于只读显示选中日期的系统日历事件；应用不会创建、修改或删除日程。"
+        INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription: "用于只读显示选中日期的系统日历事件；应用不会创建、修改或删除日程。"
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        MARKETING_VERSION: '1.0'
+        CURRENT_PROJECT_VERSION: '1'
+        SWIFT_VERSION: '5.0'
+        TARGETED_DEVICE_FAMILY: '1,2'
+        CODE_SIGNING_ALLOWED: NO
