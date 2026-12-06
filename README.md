@@ -70,6 +70,8 @@ cd sml-ios/VerifyApp && bash build.sh
 | `sml_objc_ios_wind_speed_zh` | `0 → 微风` |
 | `sml_objc_ios_wind_direction` | `2 → East` |
 
+**设备复现记录**：2026-12-06 在第二台 iPhone 13 mini（iPhone14,4，iOS 15.7.1，Dopamine 3.0.10 + TrollStore）人工打开 VerifyApp 校核；屏幕截图与 USB syslog 中的 11 项结果一致，**11/11 PASS、0 FAIL**。验证截图由操作者留存；结果文件成功写入 App Documents。设备 UDID 与动态容器路径不纳入仓库。
+
 ### 越狱机交付通道
 
 `ideviceinstaller` 直装被 profile 校验挡；装机走 **TrollStore**（.tipa）。传 `.tipa` 到手机最稳的是
